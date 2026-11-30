@@ -4,6 +4,10 @@ Aplicación web de gestión bibliotecaria de las Unidades Tecnológicas de Santa
 
 **Java 17 · Spring Boot · Spring Security · Thymeleaf · MongoDB**
 
+[Visitar Biblioteca UTS](https://biblioteca-uts.onrender.com/) · [Explorar el catálogo sin iniciar sesión](https://biblioteca-uts.onrender.com/catalogo)
+
+La aplicación pública se ejecuta en Render y guarda los datos en MongoDB Atlas. La base desplegada se inicializó con una copia del 30 de noviembre de 2026. Desde entonces, cada entorno guarda sus propios cambios.
+
 ## La aplicación en imágenes
 
 | Informes de gestión | Auditoría y vencimientos |
@@ -63,3 +67,4 @@ Consulta el [controlador de préstamos](src/main/java/com/biblioteca/app/control
 ## Autores
 
 Julian Felipe Florez Suarez y Jaider Granados Rozo.
+
