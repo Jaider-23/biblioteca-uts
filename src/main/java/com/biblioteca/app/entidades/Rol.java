@@ -1,0 +1,14 @@
+package com.biblioteca.app.entidades;
+
+public enum Rol {
+    ADMINISTRADOR,
+    BIBLIOTECARIO,
+    CATALOGADOR,
+    AUXILIAR_PRESTAMOS,
+    ARCHIVISTA,
+    ENCARGADO_RECURSOS_DIGITALES,
+    COORDINADOR,
+    DOCENTE,
+    INVESTIGADOR,
+    LECTOR
+}

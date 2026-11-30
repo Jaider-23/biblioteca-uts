@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel | Biblioteca UTS</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" th:href="@{/css/biblioteca.css}">
+</head>
+<body class="app-shell">
+<nav class="navbar navbar-expand-lg navbar-dark library-nav"><div class="container-fluid px-lg-5">
+<a class="navbar-brand d-flex align-items-center gap-2" th:href="@{/home}"><span class="brand-mark">B</span><span>Biblioteca<span class="brand-light">.edu</span><small>GESTIÓN EDUCATIVA</small></span></a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="navMain"><div class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+<a class="nav-link" th:href="@{/catalogo}">Catálogo</a><a class="nav-link" th:href="@{/mi-cuenta}">Mi cuenta</a>
+<span class="nav-user d-none d-lg-inline">Sesión activa</span><form th:action="@{/logout}" method="post"><button class="btn btn-nav-exit">Cerrar sesión</button></form>
+</div></div></div></nav>
+<main class="container-fluid px-3 px-lg-5 py-4 py-lg-5 dashboard-wrap">
+<section class="dashboard-hero">
+<div class="hero-copy"><div class="eyebrow"><span class="eyebrow-dot"></span> TU ESPACIO DE APRENDIZAJE</div>
+<h1>Un mundo de historias<br><em>espera por ti.</em></h1>
+<p>Explora libros, descubre nuevos temas y mantén tus préstamos al día. Todo lo que necesitas para aprender, en un solo lugar.</p>
+<div class="hero-actions"><a class="btn btn-hero-primary" th:href="@{/catalogo}">Explorar catálogo <span>→</span></a><a class="btn btn-hero-ghost" th:href="@{/mi-cuenta}">Ver mis préstamos</a></div>
+<div class="hero-trust"><span>✦</span> Biblioteca escolar · Lectura para todos</div></div>
+<div class="hero-photo"><img th:src="@{/img/biblioteca-educativa.png}" alt="Estudiantes leyendo en una biblioteca educativa"><div class="photo-note"><span class="note-icon">✦</span><span><strong>Aprender juntos</strong><small>Leer abre nuevas posibilidades</small></span></div></div>
+</section>
+<section class="stats-grid" aria-label="Resumen de biblioteca">
+<div class="stat-card"><span class="stat-icon icon-lilac">▤</span><div><small>Títulos en catálogo</small><strong th:text="${totalTitulos}">100</strong><span>Libros y materiales</span></div></div>
+<div class="stat-card"><span class="stat-icon icon-mint">▣</span><div><small>Ejemplares registrados</small><strong th:text="${totalEjemplares}">160</strong><span>Copias físicas</span></div></div>
+<div class="stat-card"><span class="stat-icon icon-peach">✓</span><div><small>Disponibles ahora</small><strong th:text="${disponibles}">90</strong><span>Listos para préstamo</span></div></div>
+<div class="stat-card"><span class="stat-icon icon-blue">↗</span><div><small>Préstamos activos</small><strong th:text="${prestamosActivos}">42</strong><span>En circulación</span></div></div>
+</section>
+<section class="section-heading"><div><div class="eyebrow">ACCESOS RÁPIDOS</div><h2>¿Qué necesitas hacer hoy?</h2><p>Entra directamente a las herramientas de tu biblioteca.</p></div><a class="text-link" th:href="@{/catalogo}">Ver catálogo completo →</a></section>
+<div class="module-grid">
+<a class="module-card module-catalog" th:href="@{/catalogo}"><span class="module-art">📚</span><span class="module-kicker">DESCUBRIR</span><strong>Explorar catálogo</strong><small>Busca libros por título, autor o tema.</small><span class="module-arrow">↗</span></a>
+<a class="module-card module-account" th:href="@{/mi-cuenta}" sec:authorize="isAuthenticated()"><span class="module-art">🎒</span><span class="module-kicker">TU ACTIVIDAD</span><strong>Mi cuenta</strong><small>Consulta préstamos, reservas y multas.</small><span class="module-arrow">↗</span></a>
+<a class="module-card module-digital" th:href="@{/recursos-digitales}" sec:authorize="hasAnyRole('ADMINISTRADOR','BIBLIOTECARIO','ENCARGADO_RECURSOS_DIGITALES','LECTOR','DOCENTE','INVESTIGADOR')"><span class="module-art">💻</span><span class="module-kicker">APRENDER</span><strong>Recursos digitales</strong><small>Accede a materiales electrónicos.</small><span class="module-arrow">↗</span></a>
+<a class="module-card module-archive" th:href="@{/archivo}" sec:authorize="hasAnyRole('ADMINISTRADOR','BIBLIOTECARIO','ARCHIVISTA','LECTOR','DOCENTE','INVESTIGADOR')"><span class="module-art">🗂️</span><span class="module-kicker">CONSULTAR</span><strong>Archivo documental</strong><small>Encuentra documentos institucionales.</small><span class="module-arrow">↗</span></a>
+<a class="module-card module-books" th:href="@{/ejemplares}" sec:authorize="hasAnyRole('ADMINISTRADOR','BIBLIOTECARIO')"><span class="module-art">📦</span><span class="module-kicker">BIBLIOTECA</span><strong>Inventario</strong><small>Gestiona copias, códigos y ubicaciones.</small><span class="module-arrow">↗</span></a>
+<a class="module-card module-loans" th:href="@{/prestamos}" sec:authorize="hasAnyRole('ADMINISTRADOR','BIBLIOTECARIO','AUXILIAR_PRESTAMOS')"><span class="module-art">🔄</span><span class="module-kicker">CIRCULACIÓN</span><strong>Préstamos</strong><small>Registra entregas y devoluciones.</small><span class="module-arrow">↗</span></a>
+<a class="module-card module-manage" th:href="@{/libros/nuevo}" sec:authorize="hasAnyRole('ADMINISTRADOR','BIBLIOTECARIO','CATALOGADOR')"><span class="module-art">✍️</span><span class="module-kicker">CATALOGACIÓN</span><strong>Registrar libro</strong><small>Agrega nuevos títulos al catálogo.</small><span class="module-arrow">↗</span></a>
+<a class="module-card module-reserve" th:href="@{/reservas}" sec:authorize="hasAnyRole('ADMINISTRADOR','BIBLIOTECARIO')"><span class="module-art">🔖</span><span class="module-kicker">SOLICITUDES</span><strong>Reservas</strong><small>Organiza turnos y materiales solicitados.</small><span class="module-arrow">↗</span></a>
+<a class="module-card module-fines" th:href="@{/multas}" sec:authorize="hasAnyRole('ADMINISTRADOR','BIBLIOTECARIO')"><span class="module-art">🧾</span><span class="module-kicker">SEGUIMIENTO</span><strong>Multas</strong><small>Consulta saldos y pagos pendientes.</small><span class="module-arrow">↗</span></a>
+<a class="module-card module-reports" th:href="@{/informes}" sec:authorize="hasAnyRole('ADMINISTRADOR','BIBLIOTECARIO','COORDINADOR')"><span class="module-art">📊</span><span class="module-kicker">INDICADORES</span><strong>Informes de gestión</strong><small>Revisa el movimiento de la biblioteca.</small><span class="module-arrow">↗</span></a>
+<a class="module-card module-audit" th:href="@{/auditoria}" sec:authorize="hasAnyRole('ADMINISTRADOR','BIBLIOTECARIO','COORDINADOR')"><span class="module-art">🛡️</span><span class="module-kicker">CONTROL</span><strong>Auditoría y vencimientos</strong><small>Consulta eventos y alertas de préstamos.</small><span class="module-arrow">↗</span></a>
+<a class="module-card module-users" th:href="@{/usuarios/listar}" sec:authorize="hasRole('ADMINISTRADOR')"><span class="module-art">👥</span><span class="module-kicker">ADMINISTRACIÓN</span><strong>Usuarios y roles</strong><small>Administra cuentas y permisos.</small><span class="module-arrow">↗</span></a>
+</div>
+<section class="bottom-banner"><div class="banner-icon">🌱</div><div><strong>Pequeños momentos de lectura, grandes ideas.</strong><p>Un espacio pensado para estudiantes, docentes y toda la comunidad educativa.</p></div><a th:href="@{/catalogo}">Encuentra tu próxima lectura →</a></section>
+<footer class="dashboard-footer"><span>Biblioteca.edu · Plataforma de gestión educativa</span><span>Leer · Aprender · Compartir</span></footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body></html>

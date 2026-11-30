@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Informes de gestión</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" th:href="@{/css/biblioteca.css}"></head>
+<body>
+<nav class="navbar navbar-dark bg-primary"><div class="container"><a class="navbar-brand" th:href="@{/home}">Biblioteca</a><a class="btn btn-outline-light btn-sm" th:href="@{/home}">Volver al panel</a></div></nav>
+<main class="container py-4">
+<section class="library-hero"><div class="library-eyebrow">Sprint 3 · HU-15</div><h1>Informes de gestión bibliotecaria</h1><p>Indicadores calculados directamente desde el catálogo, inventario y registros de circulación.</p></section>
+<form class="card card-body mb-4" method="get" th:action="@{/informes}"><div class="row g-3 align-items-end"><div class="col-md-4"><label class="form-label" for="desde">Desde</label><input class="form-control" type="date" id="desde" name="desde" th:value="${desde}" required></div><div class="col-md-4"><label class="form-label" for="hasta">Hasta</label><input class="form-control" type="date" id="hasta" name="hasta" th:value="${hasta}" required></div><div class="col-md-4 d-flex gap-2"><button class="btn btn-primary" type="submit">Consultar periodo</button><a class="btn btn-outline-secondary" th:href="@{/informes}">Mes actual</a></div></div></form>
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3"><div><h2 class="h4 mb-1">Resumen del periodo</h2><span class="text-muted" th:text="|${desde} a ${hasta}|">Periodo</span></div><a class="btn btn-success" th:href="@{/informes/exportar(desde=${desde},hasta=${hasta})}">Exportar CSV</a></div>
+<div class="row g-3 mb-4">
+<div class="col-6 col-lg-3"><div class="card card-body h-100"><span class="text-muted">Títulos activos</span><strong class="display-6" th:text="${totalTitulos}">0</strong></div></div>
+<div class="col-6 col-lg-3"><div class="card card-body h-100"><span class="text-muted">Ejemplares totales</span><strong class="display-6" th:text="${totalEjemplares}">0</strong></div></div>
+<div class="col-6 col-lg-3"><div class="card card-body h-100"><span class="text-muted">Disponibles</span><strong class="display-6" th:text="${copiasDisponibles}">0</strong></div></div>
+<div class="col-6 col-lg-3"><div class="card card-body h-100"><span class="text-muted">Prestados</span><strong class="display-6" th:text="${copiasPrestadas}">0</strong></div></div>
+<div class="col-6 col-lg-3"><div class="card card-body h-100"><span class="text-muted">Préstamos del periodo</span><strong class="display-6" th:text="${prestamosPeriodo}">0</strong></div></div>
+<div class="col-6 col-lg-3"><div class="card card-body h-100"><span class="text-muted">Devoluciones del periodo</span><strong class="display-6" th:text="${devolucionesPeriodo}">0</strong></div></div>
+<div class="col-6 col-lg-3"><div class="card card-body h-100"><span class="text-muted">Préstamos activos</span><strong class="display-6" th:text="${prestamosActivos}">0</strong></div></div>
+<div class="col-6 col-lg-3"><div class="card card-body h-100"><span class="text-muted">Préstamos vencidos</span><strong class="display-6" th:text="${prestamosVencidos}">0</strong></div></div>
+<div class="col-6 col-lg-3"><div class="card card-body h-100"><span class="text-muted">Reservas del periodo</span><strong class="display-6" th:text="${reservasPeriodo}">0</strong></div></div>
+<div class="col-6 col-lg-3"><div class="card card-body h-100"><span class="text-muted">Reservas activas</span><strong class="display-6" th:text="${reservasActivas}">0</strong></div></div>
+<div class="col-6 col-lg-3"><div class="card card-body h-100"><span class="text-muted">Multas registradas</span><strong class="display-6" th:text="${multasPeriodo}">0</strong></div></div>
+<div class="col-6 col-lg-3"><div class="card card-body h-100"><span class="text-muted">Multas pendientes</span><strong class="display-6" th:text="${multasPendientes}">0</strong></div></div>
+</div>
+<p class="text-muted small">Fecha y hora de generación: <span th:text="${#temporals.format(fechaGeneracion,'dd/MM/yyyy HH:mm')}"></span>. Los totales del periodo se calculan con la fecha de registro de cada operación; los indicadores de inventario y préstamos activos reflejan el estado actual.</p>
+</main></body></html>
